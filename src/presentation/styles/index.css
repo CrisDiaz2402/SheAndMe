@@ -1,0 +1,386 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Karla', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Reenie Beanie', 'Segoe Print', cursive;
+
+  /* Navy is the cover, black the sheets, red whatever holds or marks them. */
+  --color-paper: #141414;
+  --color-navy: #0b1f4b;
+  --color-navy-light: #27448c;
+  --color-red: #c8102e;
+  --color-red-dark: #a00c24;
+  --color-red-light: #ff5a6e;
+  --color-ink: #f5f5f5;
+  --color-ink-soft: #b8bdc9;
+}
+
+/* A phone held sideways: very little height, so the layout turns into columns. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+/* Tablets and computers. Excludes sideways phones, which are also wide. */
+@custom-variant desk (@media (min-width: 768px) and (min-height: 501px));
+
+:root {
+  color-scheme: dark;
+  accent-color: var(--color-red);
+}
+
+body {
+  margin: 0;
+  background-color: #000;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@utility font-pen {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+/* Book cloth */
+@utility cloth {
+  background-color: var(--color-navy);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px);
+}
+
+/* The hinge pressed into the cloth next to the spine */
+@utility cloth-hinge {
+  box-shadow:
+    inset 18px 0 0 rgb(0 0 0 / 0.22),
+    inset 20px 0 0 rgb(255 255 255 / 0.06);
+}
+
+@utility cloth-hinge-right {
+  box-shadow:
+    inset -18px 0 0 rgb(0 0 0 / 0.22),
+    inset -20px 0 0 rgb(255 255 255 / 0.06);
+}
+
+/* Black card, with a faint grain */
+@utility card-paper {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.04) 0.5px, transparent 0.8px),
+    radial-gradient(rgb(255 255 255 / 0.03) 0.5px, transparent 0.8px);
+  background-size:
+    5px 5px,
+    7px 7px;
+  background-position:
+    0 0,
+    2px 3px;
+}
+
+.ribbon-tail {
+  background: var(--color-red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.7rem), 0 100%);
+}
+
+/* ---- The book ---------------------------------------------------------- */
+
+.book-stage {
+  container-type: size;
+  overflow: clip;
+  display: grid;
+  place-items: center;
+}
+
+/* Sheets scroll on their own, and a scroller does not inherit this from the
+   stage: without `*` the browser keeps the horizontal swipe for itself. */
+.book-stage,
+.book-stage * {
+  touch-action: pan-y pinch-zoom;
+}
+
+/* On phones the sheet is the screen. */
+.book {
+  position: relative;
+  width: 100cqw;
+  height: 100cqh;
+}
+
+@container (min-width: 600px) and (min-height: 500px) {
+  .book {
+    width: min(92cqw, 74cqh);
+    height: min(96cqh, 119cqw);
+  }
+
+  .book[data-wide='true'] {
+    width: min(94cqw, 152cqh);
+    height: min(95cqh, 58.75cqw);
+  }
+}
+
+.book-leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.book[data-wide='true'] .book-leaf {
+  left: 50%;
+}
+
+.book-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.book-face-back {
+  transform: rotateY(180deg);
+}
+
+/* The sheet darkens as it lifts away from the light. */
+.book-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+
+.book[data-wide='true'] .book-gutter-left {
+  box-shadow: inset -30px 0 30px -24px #000;
+}
+
+.book[data-wide='true'] .book-gutter-right {
+  box-shadow: inset 30px 0 30px -24px #000;
+}
+
+/* ---- Photos on a sheet ------------------------------------------------- */
+
+.print-area {
+  container-type: size;
+}
+
+.print-layout {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  gap: 0.75rem;
+}
+
+.print-slot {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Two photos step down the sheet diagonally. */
+.print-layout[data-count='2'] {
+  grid-template: repeat(24, minmax(0, 1fr)) / repeat(24, minmax(0, 1fr));
+  gap: 0;
+}
+
+.print-layout[data-count='2'] > :nth-child(1) {
+  grid-area: 1 / 1 / 14 / 14;
+  place-items: start;
+}
+
+.print-layout[data-count='2'] > :nth-child(2) {
+  grid-area: 12 / 12 / 25 / 25;
+  place-items: end;
+}
+
+.print-layout[data-count='3'] {
+  grid-template: minmax(0, 5fr) minmax(0, 4fr) / repeat(2, minmax(0, 1fr));
+}
+
+.print-layout[data-count='3'] > :nth-child(1) {
+  grid-column: 1 / -1;
+}
+
+.print-layout[data-count='4'] {
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+}
+
+@container (min-aspect-ratio: 1/1) {
+  .print-layout[data-count='2'],
+  .print-layout[data-count='3'] {
+    grid-template: minmax(0, 1fr) / none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .print-layout:not([data-count='4']) > :nth-child(n) {
+    grid-area: auto;
+    place-items: center;
+  }
+}
+
+/* A paper print, as large as its slot allows and never cropped. */
+.print {
+  --inset: clamp(6px, 3cqmin, 12px);
+  position: relative;
+  display: block;
+  width: min(100cqw - 1rem, (100cqh - 1rem) * var(--ratio));
+  aspect-ratio: var(--ratio);
+  margin: 0.5rem;
+  padding: var(--inset);
+  background: var(--color-ink);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.7);
+  cursor: pointer;
+}
+
+.print-corner {
+  position: absolute;
+  width: clamp(16px, 11cqmin, 30px);
+  aspect-ratio: 1;
+  background: var(--color-red);
+  pointer-events: none;
+}
+
+.print-corner:nth-of-type(1) {
+  top: -3px;
+  left: -3px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.print-corner:nth-of-type(2) {
+  top: -3px;
+  right: -3px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.print-corner:nth-of-type(3) {
+  bottom: -3px;
+  left: -3px;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.print-corner:nth-of-type(4) {
+  right: -3px;
+  bottom: -3px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+@utility tilt-left {
+  rotate: -1.4deg;
+}
+
+@utility tilt-right {
+  rotate: 1.2deg;
+}
+
+/* ---- Sliders ----------------------------------------------------------- */
+
+.slider {
+  --track: var(--color-navy-light);
+  --fill: var(--color-red);
+  --line: linear-gradient(
+    to right,
+    var(--fill) var(--value, 0%),
+    var(--track) var(--value, 0%)
+  );
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: var(--line) center / 100% 3px no-repeat;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+
+.slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+
+/* The bookmark: a ribbon you slide to reach a page. */
+.slider-ribbon::-webkit-slider-thumb {
+  height: 34px;
+  border-radius: 0;
+  background: var(--color-red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+}
+
+.slider-ribbon::-moz-range-thumb {
+  height: 34px;
+  border-radius: 0;
+  background: var(--color-red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+}
+
+/* ---- Music ------------------------------------------------------------- */
+
+.record {
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #000 0 2px, #1d1d1d 2px 4px);
+  animation: record-spin 6s linear infinite paused;
+}
+
+.record[data-playing='true'] {
+  animation-play-state: running;
+}
+
+@keyframes record-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Viewer and feedback ------------------------------------------------ */
+
+dialog::backdrop {
+  background: #000;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .record,
+  .animate-shake {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  button,
+  dialog {
+    border: 1px solid CanvasText;
+  }
+}

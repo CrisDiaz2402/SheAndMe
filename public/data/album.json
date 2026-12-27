@@ -1,0 +1,113 @@
+{
+  "title": "Nuestro álbum",
+  "dedication": "Para ti, con todo lo que hemos vivido y todo lo que todavía nos falta por vivir.",
+  "moments": [
+    {
+      "id": "quitofest-2026",
+      "title": "Donde nos conocimos",
+      "place": "Concierto Quitofest, Quito",
+      "date": "2026",
+      "caption": "Entre tanta gente y tanta música, te encontré a ti.",
+      "items": [
+        {
+          "type": "video",
+          "url": "https://res.cloudinary.com/dlezkbbxn/video/upload/v1798347238/WhatsApp_Video_2026-12-26_at_23.52.53_xgfeox.mp4"
+        }
+      ]
+    },
+    {
+      "id": "la-basilica",
+      "title": "Nuestra primera salida",
+      "place": "La Basílica, Quito",
+      "caption": "El primer lugar al que fuimos juntos después de conocernos en el concierto.",
+      "items": [
+        {
+          "type": "image",
+          "url": "https://res.cloudinary.com/dlezkbbxn/image/upload/v1798347238/WhatsApp_Image_2026-12-26_at_23.49.30_dpo1oh.jpg",
+          "alt": "Nosotros en La Basílica"
+        }
+      ]
+    },
+    {
+      "id": "museo-contemporaneo",
+      "title": "Nuestras primeras fotos juntos",
+      "place": "Museo Contemporáneo, Quito",
+      "caption": "Las primeras fotos de los dos, una al lado de la otra.",
+      "items": [
+        {
+          "type": "image",
+          "url": "https://res.cloudinary.com/dlezkbbxn/image/upload/v1798345169/WhatsApp_Image_2026-12-26_at_23.15.53_gawrnr.jpg",
+          "alt": "Nuestra primera foto juntos en el museo"
+        },
+        {
+          "type": "image",
+          "url": "https://res.cloudinary.com/dlezkbbxn/image/upload/v1798345169/WhatsApp_Image_2026-12-26_at_23.15.53_gawrnr.jpg",
+          "alt": "Nuestra segunda foto juntos en el museo"
+        }
+      ]
+    },
+    {
+      "id": "pesebre-plaza-grande",
+      "title": "El pesebre",
+      "place": "Iglesia de la Plaza Grande, Quito",
+      "caption": "Salidas que se fueron volviendo recuerdos.",
+      "items": [
+        {
+          "type": "image",
+          "url": "https://res.cloudinary.com/dlezkbbxn/image/upload/v1798347237/WhatsApp_Image_2026-12-26_at_23.49.29_j02bey.jpg",
+          "alt": "El pesebre de la iglesia en la Plaza Grande"
+        }
+      ]
+    },
+    {
+      "id": "mas-que-amigos",
+      "title": "Más que amigos",
+      "caption": "Nuestra primera foto en plan de algo más que amigos.",
+      "items": [
+        {
+          "type": "image",
+          "url": "https://res.cloudinary.com/dlezkbbxn/image/upload/v1798345169/WhatsApp_Image_2026-12-26_at_23.15.51_earcrm.jpg",
+          "alt": "Nuestra primera foto como algo más que amigos"
+        }
+      ]
+    },
+    {
+      "id": "plan-en-casa",
+      "title": "Un día en casa",
+      "caption": "Un plan sencillo que se volvió uno de mis favoritos.",
+      "items": [
+        {
+          "type": "image",
+          "url": "https://res.cloudinary.com/dlezkbbxn/image/upload/v1798345170/WhatsApp_Image_2026-12-26_at_23.15.57_rdlufi.jpg",
+          "alt": "Plan en casa, foto 1"
+        },
+        {
+          "type": "image",
+          "url": "https://res.cloudinary.com/dlezkbbxn/image/upload/v1798345170/WhatsApp_Image_2026-12-26_at_23.15.55_ubbys8.jpg",
+          "alt": "Plan en casa, foto 2"
+        },
+        {
+          "type": "image",
+          "url": "https://res.cloudinary.com/dlezkbbxn/image/upload/v1798345170/WhatsApp_Image_2026-12-26_at_23.15.54_aoennu.jpg",
+          "alt": "Plan en casa, foto 3"
+        },
+        {
+          "type": "image",
+          "url": "https://res.cloudinary.com/dlezkbbxn/image/upload/v1798345169/8WhatsApp_Image_2026-12-26_at_23.15.50_stnw1w.jpg",
+          "alt": "Plan en casa, foto 4"
+        }
+      ]
+    },
+    {
+      "id": "un-recuerdo-mas",
+      "title": "Y la historia sigue",
+      "caption": "Un recuerdo más de todos los que vienen.",
+      "items": [
+        {
+          "type": "video",
+          "url": "https://res.cloudinary.com/dlezkbbxn/video/upload/v1798345171/WhatsApp_Video_2026-12-26_at_23.18.56_exawam.mp4"
+        }
+      ]
+    }
+  ]
+}
